@@ -30,6 +30,7 @@ jobs:
       - name: Configurar propriedades do AndroidX
         run: |
           echo "android.useAndroidX=true" >> gradle.properties
+          echo "org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g" >> gradle.properties
 
       - name: Compilar APK
         run: gradle assembleDebug --no-daemon
