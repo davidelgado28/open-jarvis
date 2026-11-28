@@ -13,12 +13,13 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-      - name: Ativar AndroidX e Material
+      - name: Ativar AndroidX, Memória e Material
         run: |
           echo "android.useAndroidX=true" >> gradle.properties
+          echo "org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g" >> gradle.properties
           sed -i 's/dependencies {/dependencies {\n    implementation("com.google.android.material:material:1.11.0")/' app/build.gradle
       - name: Compilar APK
-        run: gradle assembleDebug
+        run: gradle assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: OpenJarvis-APK
