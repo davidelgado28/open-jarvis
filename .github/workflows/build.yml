@@ -13,8 +13,10 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-      - name: Ativar AndroidX
-        run: echo "android.useAndroidX=true" >> gradle.properties
+      - name: Ativar AndroidX e Material
+        run: |
+          echo "android.useAndroidX=true" >> gradle.properties
+          sed -i 's/dependencies {/dependencies {\n    implementation("com.google.android.material:material:1.11.0")/' app/build.gradle
       - name: Compilar APK
         run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
